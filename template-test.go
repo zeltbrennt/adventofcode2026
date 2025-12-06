@@ -1,9 +1,13 @@
 package day00
 
-import "testing"
+import (
+	"testing"
+
+	"aoc19/internal"
+)
 
 func TestSolve(t *testing.T) {
-	input := "example"
+	input := internal.ReadPuzzle("example.txt")
 	p1, p2 := Solve(input)
 
 	if p1 != 0 {

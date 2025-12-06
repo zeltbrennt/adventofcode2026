@@ -25,15 +25,12 @@ run-%:
 # Run tests: internal/dayXX/
 test-%:
 	@echo ">>> Running tests for $*"
-	go test ./internal/$*
+	@go test ./internal/$* 
 
 # Run test first, then full input only if tests pass
 solve-%: test-% 
 	@echo ">>> Tests passed. Running solution for $*"
-	@start=$$(date +%s%3N); \
-	go run ./cmd/$*/main.go input/$*.txt; \
-	end=$$(date +%s%3N);\
-	echo ">>> Time $$((end-start)) ms"
+	@go run ./cmd/$*/main.go input/$*.txt
 
 # Default: solve configured DAY
 solve:

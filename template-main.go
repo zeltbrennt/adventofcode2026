@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"aoc19/internal"
+	"aoc19/internal/day00"
 )
 
 func main() {
@@ -15,5 +16,5 @@ func main() {
 
 	fmt.Println("Part 1:", part1)
 	fmt.Println("Part 2:", part2)
-	fmt.Println("Time:", diff)
+	fmt.Println(">>> Time:", diff)
 }
