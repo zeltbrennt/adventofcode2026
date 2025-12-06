@@ -1,3 +1,4 @@
+// Package day00
 package day00
 
 func Solve(input string) (int, int) {
