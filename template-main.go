@@ -2,19 +2,15 @@ package main
 
 import (
 	"fmt"
-	"os"
 	"time"
 
-	"aoc19/internal/day01"
+	"aoc19/internal"
 )
 
 func main() {
-	data, err := os.ReadFile("input/day00.txt")
-	if err != nil {
-		panic("Something wrong with the input")
-	}
+	puzzle := internal.ReadPuzzle("input/day00.txt")
 	start := time.Now()
-	part1, part2 := day01.Solve(string(data))
+	part1, part2 := day00.Solve(puzzle)
 	diff := time.Since(start)
 
 	fmt.Println("Part 1:", part1)
