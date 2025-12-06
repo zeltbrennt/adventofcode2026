@@ -1,4 +1,4 @@
-// package internal
+// Package internal
 //
 // Here are some util-functions
 package internal
