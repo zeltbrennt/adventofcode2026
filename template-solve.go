@@ -2,8 +2,7 @@
 package day00
 
 func Solve(input string) (int, int) {
-	// parse
-	// implement part 1
-	// implement part 2
+	part1, part2 := 0, 0
+
 	return part1, part2
 }
