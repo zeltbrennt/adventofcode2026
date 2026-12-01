@@ -3,12 +3,36 @@
 // Here are some util-functions
 package internal
 
-import "os"
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
 
 func ReadPuzzle(file string) string {
 	data, err := os.ReadFile(file)
 	if err != nil {
-		panic("Something wrong with the input")
+		panic(fmt.Sprintf("Something wrong with the input: %s", err))
 	}
 	return string(data)
+}
+
+func ToIntArray(s []string) ([]int, error) {
+	integers := make([]int, 0)
+	for _, v := range s {
+		if v == "" {
+			continue
+		}
+		v, err := strconv.Atoi(v)
+		if err != nil {
+			return nil, err
+		}
+		integers = append(integers, v)
+	}
+	return integers, nil
+}
+
+type Count[T any] struct {
+	Key   T
+	Count int
 }
