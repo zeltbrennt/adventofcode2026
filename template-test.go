@@ -3,17 +3,18 @@ package day00
 import (
 	"testing"
 
-	"aoc19/internal"
+	"aoc26/internal"
 )
 
 func TestSolve(t *testing.T) {
-	input := internal.ReadPuzzle("example.txt")
+	input := internal.ReadPuzzle("../../input/day00_example.txt")
 	p1, p2 := Solve(input)
-
-	if p1 != 0 {
-		t.Errorf("expected 0, got %d", p1)
+	exp1 := 0
+	exp2 := 0
+	if p1 != exp1 {
+		t.Errorf("expected %d, got %d", exp1, p1)
 	}
-	if p2 != 0 {
-		t.Errorf("expected 0, got %d", p2)
+	if p2 != exp2 {
+		t.Errorf("expected %d, got %d", exp2, p2)
 	}
 }

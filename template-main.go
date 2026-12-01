@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"aoc19/internal"
-	"aoc19/internal/day00"
+	"aoc26/internal"
+	"aoc26/internal/day00"
 )
 
 func main() {

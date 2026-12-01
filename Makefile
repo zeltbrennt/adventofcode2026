@@ -28,8 +28,8 @@ test-%:
 	@go test ./internal/$* 
 
 # Run test first, then full input only if tests pass
-solve-%: test-% 
-	@echo ">>> Tests passed. Running solution for $*"
+solve-%: test-%
+	@echo ">>> Running solution for $*"
 	@go run ./cmd/$*/main.go input/$*.txt
 
 # Default: solve configured DAY

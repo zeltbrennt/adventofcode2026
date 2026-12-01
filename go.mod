@@ -1,3 +1,3 @@
-module aoc19
+module aoc26
 
 go 1.25.1
