@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
 func ReadPuzzle(file string) string {
@@ -14,7 +15,7 @@ func ReadPuzzle(file string) string {
 	if err != nil {
 		panic(fmt.Sprintf("Something wrong with the input: %s", err))
 	}
-	return string(data)
+	return strings.TrimRight(string(data), "\r\n")
 }
 
 func ToIntArray(s []string) ([]int, error) {
