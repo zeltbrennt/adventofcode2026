@@ -36,5 +36,37 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	return 0
+	rows := strings.Split(input, "\n")
+	size := len(rows) - 1
+	squares := 0
+	for y1 := range size {
+		for x1 := range size {
+			if rows[y1][x1] != '#' {
+				continue
+			}
+			for y2 := y1; y2 <= size; y2++ {
+				for x2 := x1 + 1; x2 <= size; x2++ {
+					xDiff := x2 - x1
+					yDiff := y2 - y1
+					if rows[y2][x2] != '#' {
+						continue
+					}
+					if x2-yDiff < 0 || y2+xDiff > size {
+						continue
+					}
+					if rows[y2+xDiff][x2-yDiff] != '#' {
+						continue
+					}
+					if x1-yDiff < 0 || y1+xDiff > size {
+						continue
+					}
+					if rows[y1+xDiff][x1-yDiff] != '#' {
+						continue
+					}
+					squares++
+				}
+			}
+		}
+	}
+	return squares
 }
