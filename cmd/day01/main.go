@@ -5,13 +5,13 @@ import (
 	"os"
 	"time"
 
-	"aoc26/internal"
-	"aoc26/internal/day01"
+	"aoc26/day01"
+	"aoc26/internal/utils"
 )
 
 func main() {
 	path := os.Args[1]
-	puzzle := internal.ReadPuzzle(path)
+	puzzle := utils.ReadPuzzle(path)
 	start := time.Now()
 	part1, part2 := day01.Solve(puzzle)
 	diff := time.Since(start)

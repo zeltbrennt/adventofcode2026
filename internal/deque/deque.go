@@ -1,3 +1,4 @@
+// Package deque implements a deque with a circular buffer
 package deque
 
 const minCap = 8

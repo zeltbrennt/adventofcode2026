@@ -25,7 +25,7 @@ run-%:
 # Run tests: internal/dayXX/
 test-%:
 	@echo ">>> Running tests for $*"
-	@go test ./internal/$* 
+	@go test ./$* 
 
 # Run test first, then full input only if tests pass
 solve-%: test-%

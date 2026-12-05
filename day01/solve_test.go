@@ -3,12 +3,12 @@ package day01
 import (
 	"testing"
 
-	"aoc26/internal"
+	"aoc26/internal/utils"
 )
 
 func TestToInt(t *testing.T) {
 	input := []string{"1", "2", "3"}
-	output, err := internal.ToIntArray(input)
+	output, err := utils.ToIntArray(input)
 	expected := []int{1, 2, 3}
 	if err != nil {
 		t.Error(err)
@@ -39,10 +39,10 @@ func TestSortHistogram(t *testing.T) {
 	input["4"] = 4
 	input["1"] = 1
 	input["99"] = 99
-	expected := make([]internal.Count[int], 0)
-	expected = append(expected, internal.Count[int]{Key: 1, Count: 1})
-	expected = append(expected, internal.Count[int]{Key: 4, Count: 4})
-	expected = append(expected, internal.Count[int]{Key: 99, Count: 99})
+	expected := make([]utils.Count[int], 0)
+	expected = append(expected, utils.Count[int]{Key: 1, Count: 1})
+	expected = append(expected, utils.Count[int]{Key: 4, Count: 4})
+	expected = append(expected, utils.Count[int]{Key: 99, Count: 99})
 	output := sortTable(input)
 	for i, v := range output {
 		if v.Count != expected[i].Count {
@@ -52,7 +52,7 @@ func TestSortHistogram(t *testing.T) {
 }
 
 func TestSolve(t *testing.T) {
-	input := internal.ReadPuzzle("../../input/day01_example.txt")
+	input := utils.ReadPuzzle("../input/day01_example.txt")
 	p1, p2 := Solve(input)
 	exp1 := 186276
 	exp2 := 193050

@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"time"
 
-	"aoc26/internal"
-	"aoc26/internal/day05"
+	"aoc26/day05"
+	"aoc26/internal/utils"
 )
 
 func main() {
-	puzzle := internal.ReadPuzzle("input/day05.txt")
+	puzzle := utils.ReadPuzzle("input/day05.txt")
 	start := time.Now()
 	part1, part2 := day05.Solve(puzzle)
 	diff := time.Since(start)

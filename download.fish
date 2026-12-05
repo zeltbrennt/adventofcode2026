@@ -15,9 +15,9 @@ if not test -e "cmd/day$day_format"
     mkdir "cmd/day$day_format"
 end
 if not test -e "internal/day$day_format"
-    mkdir "internal/day$day_format"
+    mkdir "day$day_format"
 end
 
 sed "s/00/$day_format/g" template-main.go >"./cmd/day$day_format/main.go"
-sed "s/00/$day_format/g" template-solve.go >"./internal/day$day_format/solve.go"
-sed "s/00/$day_format/g" template-test.go >"./internal/day$day_format/solve_test.go"
+sed "s/00/$day_format/g" template-solve.go >"./day$day_format/solve.go"
+sed "s/00/$day_format/g" template-test.go >"./day$day_format/solve_test.go"

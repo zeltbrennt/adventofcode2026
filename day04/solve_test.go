@@ -3,10 +3,10 @@ package day04
 import (
 	"testing"
 
-	"aoc26/internal"
+	"aoc26/internal/test"
 )
 
-var examples = []internal.Example{
+var examples = []test.Example{
 	{Input: "rgbrgbrgbr", Output: 3},
 	{Input: "?rv", Output: 2},
 	{Input: "o??v???y", Output: 5},

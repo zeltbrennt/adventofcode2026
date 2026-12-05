@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"aoc26/internal"
+	"aoc26/internal/utils"
 )
 
 func Solve(input string) (int, int) {
@@ -14,11 +14,11 @@ func Solve(input string) (int, int) {
 
 	counts := countValues(puzzle)
 	sorted := sortTable(counts)
-	top3, err := internal.ToIntArray([]string{sorted[len(sorted)-1].Key, sorted[len(sorted)-2].Key, sorted[len(sorted)-3].Key})
+	top3, err := utils.ToIntArray([]string{sorted[len(sorted)-1].Key, sorted[len(sorted)-2].Key, sorted[len(sorted)-3].Key})
 	if err != nil {
 		panic(err)
 	}
-	bottom3, err := internal.ToIntArray([]string{sorted[0].Key, sorted[1].Key, sorted[2].Key})
+	bottom3, err := utils.ToIntArray([]string{sorted[0].Key, sorted[1].Key, sorted[2].Key})
 	if err != nil {
 		panic(err)
 	}
@@ -36,12 +36,12 @@ func countValues(values []string) map[string]int {
 	return table
 }
 
-func sortTable(table map[string]int) []internal.Count[string] {
-	keys := make([]internal.Count[string], 0, len(table))
+func sortTable(table map[string]int) []utils.Count[string] {
+	keys := make([]utils.Count[string], 0, len(table))
 	for key, value := range table {
-		keys = append(keys, internal.Count[string]{Key: key, Count: value})
+		keys = append(keys, utils.Count[string]{Key: key, Count: value})
 	}
-	slices.SortFunc(keys, func(a, b internal.Count[string]) int {
+	slices.SortFunc(keys, func(a, b utils.Count[string]) int {
 		return a.Count - b.Count
 	})
 	return keys

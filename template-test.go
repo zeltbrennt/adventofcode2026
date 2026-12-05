@@ -3,11 +3,11 @@ package day00
 import (
 	"testing"
 
-	"aoc26/internal"
+	"aoc26/internal/utils"
 )
 
 func TestSolve(t *testing.T) {
-	input := internal.ReadPuzzle("../../input/day00_example.txt")
+	input := utils.ReadPuzzle("../input/day00_example.txt")
 	p1, p2 := Solve(input)
 	exp1 := 0
 	exp2 := 0

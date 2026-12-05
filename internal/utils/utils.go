@@ -1,7 +1,5 @@
-// Package internal
-//
-// Here are some util-functions
-package internal
+// Package utils
+package utils
 
 import (
 	"fmt"
@@ -36,9 +34,4 @@ func ToIntArray(s []string) ([]int, error) {
 type Count[T any] struct {
 	Key   T
 	Count int
-}
-
-type Example struct {
-	Input  string
-	Output int
 }
