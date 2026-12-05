@@ -37,3 +37,8 @@ type Count[T any] struct {
 	Key   T
 	Count int
 }
+
+type Example struct {
+	Input  string
+	Output int
+}
