@@ -26,12 +26,9 @@ func findMinimumInstructions(input []rune) int {
 	for _, color := range colors {
 		queue.PushBack([]rune{color})
 	}
-	for {
+	for count <= len(input) {
 		instruction, _ := queue.PopFront()
 		count = len(instruction)
-		if count > len(input) {
-			break
-		}
 		if instructionProducesBarcode(instruction, input) {
 			return count
 		}
